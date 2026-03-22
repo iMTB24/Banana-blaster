@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Banana Blaster</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="tutorialOverlay" class="tutorial-overlay hidden">
+      <div class="tutorial-card">
+        <div class="tutorial-badge">Eerste keer?</div>
+        <h2 id="tutorialTitle">Welkom bij Banana Blaster</h2>
+        <p id="tutorialText">
+          Je jaagt op apen in het oerwoud met een banaan als geweer. Eerst even de basis.
+        </p>
+        <div class="tutorial-steps">
+          <div class="tutorial-step active" data-step-indicator="0"></div>
+          <div class="tutorial-step" data-step-indicator="1"></div>
+          <div class="tutorial-step" data-step-indicator="2"></div>
+        </div>
+        <div class="tutorial-actions">
+          <button id="tutorialSkip" class="tutorial-secondary">Overslaan</button>
+          <button id="tutorialNext" class="tutorial-primary">Volgende</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="initialClick" class="initial-click hidden">
+      <div class="click-prompt">
+        <h2>👆 Klik het scherm om te beginnen</h2>
+      </div>
+    </div>
+
+    <div id="menu" class="menu active">
+      <div class="menu-content">
+        <div class="menu-ambient menu-ambient-left"></div>
+        <div class="menu-ambient menu-ambient-right"></div>
+        <div class="menu-header">
+          <div>
+            <div class="kicker">Jungle Aim Challenge</div>
+            <h1>🍌 Banana Blaster</h1>
+          </div>
+          <button id="settingsBtn" class="settings-btn" title="Instellingen">⚙️</button>
+        </div>
+        <p class="menu-intro">Schiet zoveel mogelijk apen in 30 seconden en verbeter je jungle high score.</p>
+
+        <div class="menu-stats">
+          <div class="stat-card">
+            <span class="stat-label">Beste score</span>
+            <strong id="bestScore">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Gespeeld</span>
+            <strong id="gamesPlayed">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Laatste score</span>
+            <strong id="lastScore">-</strong>
+          </div>
+        </div>
+        
+        <div class="name-input-group">
+          <input type="text" id="playerName" class="name-input" placeholder="Voer je naam in..." maxlength="20">
+        </div>
+        
+        <div class="primary-actions">
+          <button id="menuStart" class="big-btn">START SPEL</button>
+        </div>
+
+        <div class="quick-tips">
+          <div class="tip-chip">🎯 Zelfde sens als je FPS-game? Gebruik de converter.</div>
+          <div class="tip-chip">⚡ Hogere target speed maakt de score multiplier spannender.</div>
+          <div class="tip-chip">🖱️ Escape sluit pointer lock en settings.</div>
+        </div>
+        
+        <div id="leaderboard" class="leaderboard">
+          <h3>🏆 Leaderboard</h3>
+          <ol id="leaderboardList">
+            <li>Geen scores nog</li>
+          </ol>
+        </div>
+        
+        <div class="instructions">
+          <h3>Instructies:</h3>
+          <ul>
+            <li>Voer je naam in</li>
+            <li>Klik "START SPEL"</li>
+            <li>Klik op het scherm voor muisbesturing</li>
+            <li>Beweeg je muis om te richten</li>
+            <li>Klik om te schieten op de apen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings" class="settings-modal hidden">
+      <div class="settings-panel">
+        <div class="settings-header">
+          <h2>Instellingen ⚙️</h2>
+          <button id="closeSettings" class="close-btn">✕</button>
+        </div>
+        
+        <div class="settings-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="darkModeToggle" checked>
+            <span>🌓 Dark Mode</span>
+          </label>
+        </div>
+        
+        <div class="settings-group">
+          <label>🎯 Muis Gevoeligheid</label>
+          <div class="slider-wrapper">
+            <input type="range" id="sensitivitySlider" min="0.1" max="5" step="0.01" value="1">
+            <span id="sensitivityValue">1.0x</span>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <label>🎮 FPS Sens Converter</label>
+          <div class="converter-grid">
+            <select id="converterGame" class="settings-input">
+              <option value="cs2">CS2 / CS:GO</option>
+              <option value="valorant">VALORANT</option>
+              <option value="apex">Apex Legends</option>
+              <option value="ow2">Overwatch 2</option>
+              <option value="fortnite">Fortnite</option>
+            </select>
+            <input type="number" id="converterSensitivity" class="settings-input" min="0" step="0.01" placeholder="Sens uit dat spel">
+            <button id="convertSensitivityBtn" class="convert-btn">Converteer</button>
+          </div>
+          <p id="converterHint" class="converter-hint">
+            Gebaseerd op standaard hipfire yaw-waardes. Voor Fortnite kun je `8` of `0.08` invullen.
+          </p>
+        </div>
+        
+        <div class="settings-group">
+          <label>⏱️ Poppetje Snelheid</label>
+          <div class="slider-wrapper">
+            <input type="range" id="speedSlider" min="0.5" max="1.5" step="0.1" value="1">
+            <span id="speedValue">1.0x</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="row">
+        <div class="hud-pill">Score <span id="score">0</span></div>
+        <div class="hud-pill">Miss <span id="miss">0</span></div>
+        <div class="hud-pill">Time <span id="time">30</span></div>
+      </div>
+
+      <div class="row">
+        <button id="start">Start</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <div class="row">
+        <div class="hud-substat">Best <span id="hudBestScore">0</span></div>
+        <div class="hud-substat">Streak <span id="hitStreak">0</span></div>
+      </div>
+
+      <div class="hint" id="hint">
+        Klik Start, klik in het scherm, beweeg muis, klik om te schieten.
+      </div>
+    </div>
+
+    <div id="crosshair" aria-hidden="true"></div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
